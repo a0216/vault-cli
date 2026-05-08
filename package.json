@@ -1,10 +1,10 @@
 {
   "name": "safekey-cli",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "🔐 极简本地密码保险箱 — AES256 加密存储 API Key / Token / 密码",
   "main": "src/index.js",
   "bin": {
-    "vault": "./bin/vault.js"
+    "safekey": "./bin/safekey.js"
   },
   "scripts": {
     "start": "node bin/vault.js",

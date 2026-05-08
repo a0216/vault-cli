@@ -13,7 +13,7 @@ const statusCmd = require('./commands/status');
 const program = new Command();
 
 program
-  .name('vault')
+  .name('safekey')
   .description('🔐 极简本地密码保险箱')
   .version(pkg.version);
 

@@ -4,12 +4,12 @@ const { askPassword } = require('../utils/password');
 const { loadConfig, saveConfig } = require('../core/vault');
 
 module.exports = async function initCmd() {
-  console.log('🔐 Vault CLI — 初始化保险箱');
+  console.log('🔐 safekey — 初始化保险箱');
   console.log('');
 
   const config = loadConfig();
   if (config) {
-    console.log('⚠️  保险箱已初始化，如需重置请手动删除 ~/.vault-cli/');
+    console.log('⚠️  保险箱已初始化，如需重置请手动删除 ~/.safekey-cli/');
     return;
   }
 
@@ -30,6 +30,6 @@ module.exports = async function initCmd() {
   const { saveData } = require('../core/vault');
   saveData({}, masterPassword);
   console.log('');
-  console.log('✅ 保险箱初始化成功！数据存储在 ~/.vault-cli/');
-  console.log('💡 使用 vault add <name> 添加你的第一条记录');
+  console.log('✅ 保险箱初始化成功！数据存储在 ~/.safekey-cli/');
+  console.log('💡 使用 safekey add <name> 添加你的第一条记录');
 };

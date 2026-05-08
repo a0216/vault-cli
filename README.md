@@ -16,7 +16,7 @@
 
 **存记事本？** 明文泄漏风险。**用 1Password？** 太重还要钱。**用浏览器密码管理器？** 不适合存 API Key。
 
-**safekey-cli** — 一行 `npm install -g safekey-cli`，终端里 `vault get openai` 就拿 key，AES-256-GCM 加密落盘，绝不联网。
+**safekey-cli** — 一行 `npm install -g safekey-cli`，终端里 `safekey get openai` 就拿 key，AES-256-GCM 加密落盘，绝不联网。
 
 ---
 
@@ -24,22 +24,22 @@
 
 ```bash
 npm install -g safekey-cli
-vault init                 # 设一个主密码
-vault add openai           # 存你的第一个 Key
-vault get openai           # 取出，自动复制到剪贴板 ✅
+safekey init                 # 设一个主密码
+safekey add openai           # 存你的第一个 Key
+safekey get openai           # 取出，自动复制到剪贴板 ✅
 ```
 
 ---
 
 ## 📖 命令一览
 
-### `vault init`
+### `safekey init`
 
 初始化保险箱，只做一次。
 
 ```bash
-$ vault init
-🔐 Vault CLI — 初始化保险箱
+$ safekey init
+🔐 safekey — 初始化保险箱
 
 请设置主密码（不少于 6 位）: ******
 请再次输入主密码: ******
@@ -47,26 +47,26 @@ $ vault init
 ✅ 保险箱初始化成功！
 ```
 
-### `vault add`
+### `safekey add`
 
 支持交互模式和参数模式：
 
 ```bash
 # 交互式 — 推荐
-$ vault add openai
+$ safekey add openai
 请输入主密码: ******
 请输入 "openai" 的值: sk-xxxxxxxx
 
 # 参数式 — 适合脚本
-$ vault add github -v "ghp_xxxxxxxxxxxx"
+$ safekey add github -v "ghp_xxxxxxxxxxxx"
 ```
 
-### `vault get` ⭐ 核心卖点
+### `safekey get` ⭐ 核心卖点
 
 查询并自动复制到剪贴板。**30 秒后自动清空剪贴板**，不留痕迹。
 
 ```bash
-$ vault get openai
+$ safekey get openai
 ✅ 已复制 "openai" 到剪贴板
 💡 30 秒后自动清空剪贴板以确保安全
 ```
@@ -74,16 +74,16 @@ $ vault get openai
 **只看不复制：**
 
 ```bash
-$ vault get openai --no-copy
+$ safekey get openai --no-copy
 sk-xxxxxxxx
 ```
 
-### `vault list` / `vault ls`
+### `safekey list` / `safekey ls`
 
 列出所有已保存的记录：
 
 ```bash
-$ vault list
+$ safekey list
   名称           更新时间
   ──────────  ────────────────────
   deepseek     2026/5/8 11:54:46
@@ -94,18 +94,18 @@ $ vault list
 📦 共 4 条记录
 ```
 
-### `vault delete` / `vault rm`
+### `safekey delete` / `safekey rm`
 
 ```bash
-$ vault delete openai
+$ safekey delete openai
 ✅ 已删除 "openai"
 ```
 
-### `vault status` / `vault st`
+### `safekey status` / `safekey st`
 
 ```bash
-$ vault status
-🔐 Vault CLI 状态
+$ safekey status
+🔐 safekey 状态
   版本:       1
   创建时间:   2026-05-08T03:54:46.301Z
   加密算法:   AES-256-GCM
@@ -118,7 +118,7 @@ $ vault status
 设置 `VAULT_PASSWORD` 环境变量，跳过交互输入：
 
 ```bash
-VAULT_PASSWORD=your_master_password vault get deploy-key
+VAULT_PASSWORD=your_master_password safekey get deploy-key
 ```
 
 适合 CI/CD 流水线中安全获取密钥。
@@ -188,10 +188,10 @@ safekey-cli/
 
 ## 🚀 路线图
 
-- [ ] `vault export` / `vault import` — 加密导出，换机迁移
-- [ ] `vault search` — 模糊搜索记录
-- [ ] 标签分类（`vault add --tag work`）
-- [ ] 多保险箱支持（`vault use <name>`）
+- [ ] `safekey export` / `safekey import` — 加密导出，换机迁移
+- [ ] `safekey search` — 模糊搜索记录
+- [ ] 标签分类（`safekey add --tag work`）
+- [ ] 多保险箱支持（`safekey use <name>`）
 
 ---
 

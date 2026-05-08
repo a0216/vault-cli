@@ -6,7 +6,7 @@ const { loadConfig, loadData, saveData, isInitialized } = require('../core/vault
 
 module.exports = async function addCmd(name, opts) {
   if (!isInitialized()) {
-    console.log('❌ 保险箱未初始化，请先执行 vault init');
+    console.log('❌ 保险箱未初始化，请先执行 safekey init');
     return;
   }
 

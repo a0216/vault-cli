@@ -6,7 +6,7 @@ const path = require('path');
 const os = require('os');
 
 // ── 配置 ──────────────────────────────────────────────
-const VAULT_DIR = path.join(os.homedir(), '.vault-cli');
+const VAULT_DIR = path.join(os.homedir(), '.safekey-cli');
 const DATA_FILE = path.join(VAULT_DIR, 'data.enc');
 const CONFIG_FILE = path.join(VAULT_DIR, 'config.json');
 const VAULT_HEADER = 'VAULT_V1:';
