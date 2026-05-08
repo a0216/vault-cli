@@ -1,39 +1,41 @@
 # 🔐 vault-cli
 
-> 极简本地密码保险箱 — AES256-GCM 加密存储 API Key / Token / 密码
+> 终端里的密码保险箱 — 一行命令，加密存储你所有的 API Key / Token / 密码
 
-一行命令安装，终端里管理所有敏感信息。数据加密存储在本地，不联网，不上传。
+<p align="center">
+  <img src="https://img.shields.io/npm/v/vault-cli?color=blue" alt="npm">
+  <img src="https://img.shields.io/github/license/a0216/vault-cli?color=green" alt="license">
+  <img src="https://img.shields.io/github/stars/a0216/vault-cli?style=social" alt="stars">
+</p>
 
-[![npm version](https://img.shields.io/npm/v/vault-cli.svg)](https://www.npmjs.com/package/vault-cli)
-[![license](https://img.shields.io/npm/l/vault-cli.svg)](./LICENSE)
+---
 
-## ⚡ 快速开始
+## 🤔 这东西解决了什么？
+
+每个程序员手里都有几十个密钥：GitHub Token、OpenAI API Key、数据库密码、各种第三方服务的 Key…
+
+**存记事本？** 明文泄漏风险。**用 1Password？** 太重还要钱。**用浏览器密码管理器？** 不适合存 API Key。
+
+**vault-cli** — 一行 `npm install -g vault-cli`，终端里 `vault get openai` 就拿 key，AES-256-GCM 加密落盘，绝不联网。
+
+---
+
+## ⚡ 5 秒上手
 
 ```bash
-# 安装
 npm install -g vault-cli
-
-# 初始化（设置主密码）
-vault init
-
-# 添加记录
-vault add openai
-
-# 查询并复制到剪贴板
-vault get openai
-
-# 查看所有记录
-vault list
-
-# 删除记录
-vault delete openai
+vault init                 # 设一个主密码
+vault add openai           # 存你的第一个 Key
+vault get openai           # 取出，自动复制到剪贴板 ✅
 ```
 
-## 📖 命令详解
+---
+
+## 📖 命令一览
 
 ### `vault init`
 
-初始化保险箱，设置主密码。数据存储在 `~/.vault-cli/` 目录。
+初始化保险箱，只做一次。
 
 ```bash
 $ vault init
@@ -47,142 +49,156 @@ $ vault init
 
 ### `vault add`
 
-添加一条记录。支持两种方式：
+支持交互模式和参数模式：
 
 ```bash
-# 交互式输入
+# 交互式 — 推荐
 $ vault add openai
 请输入主密码: ******
-请输入 "openai" 的值: sk-xxxxx
-✅ "openai" 已保存
+请输入 "openai" 的值: sk-xxxxxxxx
 
-# 参数直接输入（适合脚本）
+# 参数式 — 适合脚本
 $ vault add github -v "ghp_xxxxxxxxxxxx"
-请输入主密码: ******
-✅ "github" 已保存
 ```
 
-### `vault get`
+### `vault get` ⭐ 核心卖点
 
-查询记录，自动复制到剪贴板。
+查询并自动复制到剪贴板。**30 秒后自动清空剪贴板**，不留痕迹。
 
 ```bash
 $ vault get openai
-请输入主密码: ******
 ✅ 已复制 "openai" 到剪贴板
-💡 30 秒后请手动清空剪贴板以确保安全
-
-# 仅查看不复制
-$ vault get openai --no-copy
-sk-xxxxx
+💡 30 秒后自动清空剪贴板以确保安全
 ```
 
-### `vault list` (别名: `ls`)
+**只看不复制：**
 
-列出所有已保存的记录名称和更新时间。
+```bash
+$ vault get openai --no-copy
+sk-xxxxxxxx
+```
+
+### `vault list` / `vault ls`
+
+列出所有已保存的记录：
 
 ```bash
 $ vault list
-请输入主密码: ******
-
   名称           更新时间
   ──────────  ────────────────────
   deepseek     2026/5/8 11:54:46
   github       2026/5/8 10:20:35
   openai       2026/5/8 11:54:46
+  server-db    2026/5/8 09:12:00
 
-📦 共 3 条记录
+📦 共 4 条记录
 ```
 
-### `vault delete` (别名: `rm`)
-
-删除一条记录。
+### `vault delete` / `vault rm`
 
 ```bash
 $ vault delete openai
-请输入主密码: ******
 ✅ 已删除 "openai"
 ```
 
-### `vault status` (别名: `st`)
-
-查看保险箱状态。
+### `vault status` / `vault st`
 
 ```bash
 $ vault status
 🔐 Vault CLI 状态
   版本:       1
   创建时间:   2026-05-08T03:54:46.301Z
-  数据目录:   /home/user/.vault-cli
-  数据文件:   /home/user/.vault-cli/data.enc
   加密算法:   AES-256-GCM
 ```
 
-## 🔧 自动化 / 脚本使用
+---
 
-设置环境变量 `VAULT_PASSWORD` 可跳过交互输入，适合 CI/CD 或脚本：
+## 🤖 脚本 / CI/CD 集成
+
+设置 `VAULT_PASSWORD` 环境变量，跳过交互输入：
 
 ```bash
-VAULT_PASSWORD=your_master_password vault get github-key
+VAULT_PASSWORD=your_master_password vault get deploy-key
 ```
 
-**注意：** 脚本中使用时请确保环境变量安全，避免泄露到日志。
+适合 CI/CD 流水线中安全获取密钥。
+
+---
 
 ## 🔒 安全设计
 
-| 特性 | 说明 |
+| 特性 | 实现 |
 |------|------|
-| 加密算法 | AES-256-GCM（认证加密） |
-| 密钥派生 | PBKDF2 + SHA256，10 万次迭代 |
-| 存储位置 | 本地 `~/.vault-cli/`，绝不联网 |
-| 文件权限 | 目录 700 / 文件 600 |
-| 剪贴板 | 30 秒自动清空 |
-| 无云端 | 纯本地，无服务端，无遥测 |
+| **加密算法** | AES-256-GCM（认证加密，防篡改） |
+| **密钥派生** | PBKDF2 + SHA256，10 万次迭代 |
+| **存储位置** | 本地 `~/.vault-cli/`，不上传任何服务器 |
+| **文件权限** | 目录 `700` / 文件 `600`，其他用户无法读取 |
+| **剪贴板保护** | 复制后 **30 秒自动清空** |
+| **零遥测** | 无埋点、无统计、无网络请求 |
 
-## 🆚 对比
+> 📌 数据格式：`VAULT_V1:` + Base64(Salt + IV + AuthTag + Ciphertext)，全部加密落盘，没有主密码谁也解不开。
 
-| | vault-cli | 1Password | Bitwarden CLI | 记事本 |
-|------|-----------|-----------|---------------|--------|
-| 安装体积 | ~1MB | 200MB+ | 100MB+ | 0 |
-| 加密 | AES256 ✅ | ✅ | ✅ | ❌ |
-| CLI 优先 | ✅ | ❌ | ✅ | ❌ |
-| 剪贴板 | 30s 自清 | ✅ | ✅ | ❌ |
-| 免费 | ✅ 开源 | ❌ 付费 | ✅ | ✅ |
-| 离线 | ✅ | ✅ | ✅ | ✅ |
+---
 
-## 🏗 技术栈
+## 🆚 跟其他方案比
 
-- Node.js + Commander（CLI 框架）
-- AES-256-GCM（Node.js 原生 crypto）
-- PBKDF2 密钥派生
-- @inquirer/password（终端密码输入）
+|  | vault-cli | 记事本 | 1Password | Bitwarden CLI | `pass` |
+|------|:---:|:---:|:---:|:---:|:---:|
+| **加密存储** | ✅ AES256 | ❌ 明文 | ✅ | ✅ | ✅ GPG |
+| **安装体积** | ~1 MB | - | ~200 MB | ~100 MB | ~5 MB |
+| **CLI 优先** | ✅ 核心设计 | ❌ | ❌ | ✅ | ✅ |
+| **剪贴板自动清空** | ✅ 30s | ❌ | ✅ | ❌ | ❌ |
+| **免费开源** | ✅ MIT | ✅ | ❌ 付费 | ✅ | ✅ |
+| **一行安装** | ✅ npm -g | ✅ | ❌ | ✅ | ✅ |
+| **零依赖密钥管理** | ✅ | - | ❌ 需账户 | ❌ 需账户 | ❌ 需 GPG |
+| **适合存 API Key** | ✅ 专为此设计 | ❌ | ⚠️ 偏重密码 | ⚠️ | ⚠️ |
+
+---
 
 ## 📂 项目结构
 
 ```
 vault-cli/
-├── bin/vault.js          # CLI 入口
+├── bin/vault.js              # CLI 入口
 ├── src/
-│   ├── cli.js            # Commander 注册
-│   ├── core/
-│   │   └── vault.js      # 加密/解密/存储引擎
+│   ├── cli.js                # Commander 框架注册
+│   ├── core/vault.js         # 🔐 加解密 & 文件读写引擎
 │   ├── commands/
-│   │   ├── init.js       # vault init
-│   │   ├── add.js        # vault add
-│   │   ├── get.js        # vault get
-│   │   ├── list.js       # vault list
-│   │   ├── delete.js     # vault delete
-│   │   └── status.js     # vault status
-│   └── utils/
-│       └── password.js   # 密码输入工具
+│   │   ├── init.js
+│   │   ├── add.js
+│   │   ├── get.js
+│   │   ├── list.js
+│   │   ├── delete.js
+│   │   └── status.js
+│   └── utils/password.js     # 密码输入（交互 / 环境变量）
 ├── package.json
 └── README.md
 ```
 
-## 📄 License
+---
 
-MIT © 杨习涛
+## 🛠 技术栈
+
+- **CLI 框架** — Commander.js
+- **加密** — Node.js 原生 `crypto`（AES-256-GCM）
+- **密钥派生** — PBKDF2 / SHA256
+- **密码输入** — @inquirer/password（TTY 终端回显为 `*`）
 
 ---
 
-⭐ 如果这个工具帮到了你，点个 Star 支持一下！
+## 🚀 路线图
+
+- [ ] `vault export` / `vault import` — 加密导出，换机迁移
+- [ ] `vault search` — 模糊搜索记录
+- [ ] 标签分类（`vault add --tag work`）
+- [ ] 多保险箱支持（`vault use <name>`）
+
+---
+
+## 📄 License
+
+MIT © [a0216](https://github.com/a0216)
+
+---
+
+**⭐ 好用的话点个 Star，让更多程序员告别明文存 Key！**
