@@ -1,11 +1,11 @@
-# 🔐 vault-cli
+# 🔐 safekey-cli
 
 > 终端里的密码保险箱 — 一行命令，加密存储你所有的 API Key / Token / 密码
 
 <p align="center">
-  <img src="https://img.shields.io/npm/v/vault-cli?color=blue" alt="npm">
-  <img src="https://img.shields.io/github/license/a0216/vault-cli?color=green" alt="license">
-  <img src="https://img.shields.io/github/stars/a0216/vault-cli?style=social" alt="stars">
+  <img src="https://img.shields.io/npm/v/safekey-cli?color=blue" alt="npm">
+  <img src="https://img.shields.io/github/license/a0216/safekey-cli?color=green" alt="license">
+  <img src="https://img.shields.io/github/stars/a0216/safekey-cli?style=social" alt="stars">
 </p>
 
 ---
@@ -16,14 +16,14 @@
 
 **存记事本？** 明文泄漏风险。**用 1Password？** 太重还要钱。**用浏览器密码管理器？** 不适合存 API Key。
 
-**vault-cli** — 一行 `npm install -g vault-cli`，终端里 `vault get openai` 就拿 key，AES-256-GCM 加密落盘，绝不联网。
+**safekey-cli** — 一行 `npm install -g safekey-cli`，终端里 `vault get openai` 就拿 key，AES-256-GCM 加密落盘，绝不联网。
 
 ---
 
 ## ⚡ 5 秒上手
 
 ```bash
-npm install -g vault-cli
+npm install -g safekey-cli
 vault init                 # 设一个主密码
 vault add openai           # 存你的第一个 Key
 vault get openai           # 取出，自动复制到剪贴板 ✅
@@ -131,7 +131,7 @@ VAULT_PASSWORD=your_master_password vault get deploy-key
 |------|------|
 | **加密算法** | AES-256-GCM（认证加密，防篡改） |
 | **密钥派生** | PBKDF2 + SHA256，10 万次迭代 |
-| **存储位置** | 本地 `~/.vault-cli/`，不上传任何服务器 |
+| **存储位置** | 本地 `~/.safekey-cli/`，不上传任何服务器 |
 | **文件权限** | 目录 `700` / 文件 `600`，其他用户无法读取 |
 | **剪贴板保护** | 复制后 **30 秒自动清空** |
 | **零遥测** | 无埋点、无统计、无网络请求 |
@@ -142,7 +142,7 @@ VAULT_PASSWORD=your_master_password vault get deploy-key
 
 ## 🆚 跟其他方案比
 
-|  | vault-cli | 记事本 | 1Password | Bitwarden CLI | `pass` |
+|  | safekey-cli | 记事本 | 1Password | Bitwarden CLI | `pass` |
 |------|:---:|:---:|:---:|:---:|:---:|
 | **加密存储** | ✅ AES256 | ❌ 明文 | ✅ | ✅ | ✅ GPG |
 | **安装体积** | ~1 MB | - | ~200 MB | ~100 MB | ~5 MB |
@@ -158,7 +158,7 @@ VAULT_PASSWORD=your_master_password vault get deploy-key
 ## 📂 项目结构
 
 ```
-vault-cli/
+safekey-cli/
 ├── bin/vault.js              # CLI 入口
 ├── src/
 │   ├── cli.js                # Commander 框架注册
