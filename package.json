@@ -1,0 +1,31 @@
+{
+  "name": "vault-cli",
+  "version": "1.0.0",
+  "description": "🔐 极简本地密码保险箱 — AES256 加密存储 API Key / Token / 密码",
+  "main": "src/index.js",
+  "bin": {
+    "vault": "./bin/vault.js"
+  },
+  "scripts": {
+    "start": "node bin/vault.js",
+    "test": "jest --passWithNoTests"
+  },
+  "keywords": [
+    "password-manager",
+    "cli",
+    "vault",
+    "token",
+    "api-key",
+    "encryption",
+    "security",
+    "aes256"
+  ],
+  "author": "杨习涛",
+  "license": "MIT",
+  "dependencies": {
+    "@inquirer/password": "^5.0.12",
+    "clipboardy": "^5.3.1",
+    "commander": "^14.0.3",
+    "crypto-js": "^4.2.0"
+  }
+}
