@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "skills": {
+    "nuwa-world-osint-human-research": {
+      "version": "1.0.0",
+      "installedAt": 1777366090977
+    },
+    "ai-evolution-engine-v2": {
+      "version": "1.0.0",
+      "installedAt": 1777366095235
+    }
+  }
+}
